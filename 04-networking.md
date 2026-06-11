@@ -355,7 +355,106 @@ This file is optimized for explaining networking clearly in a verbal interview, 
 - `At Layer 4 I check ports and connection behavior.`
 - `At Layer 7 I inspect the application protocol and payload.`
 
-## 7. Final Revision Checklist
+## 7. Bangladesh-Specific Networking Angles
+
+### Core Theoretical Concepts
+
+**Why Networking Has A Strong Bangladesh Context**
+
+- A mobile financial service in Bangladesh must work across environments with different signal quality, device capability, and carrier conditions.
+- That means networking answers should mention not only protocol theory, but also `resilience under unstable connectivity`, `safe retries`, and `low-latency secure communication`.
+
+**Local Realities Worth Mentioning**
+
+- `Intermittent mobile data` can cause timeout and retry behavior.
+- `Shared or low-end devices` increase sensitivity to session handling and API efficiency.
+- `Peak event traffic` during festivals, bill deadlines, or salary windows can stress both network edges and backend APIs.
+- `Agent-assisted transactions` may happen in environments where connection quality is inconsistent, so graceful retry logic matters.
+
+**What Sounds Strong In A Viva**
+
+- Mention `idempotency`, `timeout strategy`, `backoff`, `connection reliability`, and `user trust`.
+- Tie transport and security decisions to `financial correctness`, not only to textbook protocol differences.
+
+### Direct Viva Questions & Answers
+
+**Q: Why are retries dangerous in mobile financial systems?**
+
+- Retries are dangerous because poor connectivity can cause clients to resend the same request, and without idempotency the system may create duplicate side effects such as repeated payment attempts or inconsistent transaction state.
+
+**Q: Why is latency important even when correctness is the top priority?**
+
+- Latency is important because users expect fast confirmation for sensitive financial actions. High delay can reduce trust, trigger repeated taps or retries, and increase operational confusion even if the backend is technically correct.
+
+**Q: What networking issue is especially relevant in a country with variable mobile connectivity?**
+
+- Timeout behavior and safe retry handling are especially relevant because network interruptions can be common, so API design must be resilient without creating duplicate financial actions.
+
+### Scenario-Based / STAR
+
+**Scenario: Intermittent Connectivity During Cash-Out Request**
+
+- **Situation:** A user initiates a transaction in a weak-network area, receives no immediate confirmation, and retries the request.
+- **Task:** Prevent duplicate financial processing while maintaining a good customer experience.
+- **Action:** I would enforce idempotency keys, correlation IDs, well-defined timeout policies, and server-side request deduplication. I would also ensure the client can query final transaction status rather than blindly resubmitting.
+- **Result:** The system remains safe under unstable connectivity and user trust improves because ambiguity is reduced.
+
+### Critical Keywords
+
+- `intermittent connectivity`
+- `timeout policy`
+- `exponential backoff`
+- `idempotency key`
+- `request deduplication`
+- `transaction status query`
+
+## 8. Bangladesh-Focused Security And Availability Add-Ons
+
+### Core Theoretical Concepts
+
+**API Gateway And Edge Protection**
+
+- In high-scale financial platforms, traffic should often be managed through controlled entry points for authentication, throttling, monitoring, and abuse prevention.
+- This becomes more important during public campaigns or fraud bursts.
+
+**Rate Limiting**
+
+- Rate limiting protects the system from abuse, accidental flooding, and bot-driven attacks.
+- In a financial context, it also helps preserve availability during unusual spikes.
+
+**Session And Token Safety**
+
+- Since customers often use mobile apps on variable networks, token handling must be secure but also robust against interrupted sessions and re-authentication edge cases.
+
+### Direct Viva Questions & Answers
+
+**Q: Why is rate limiting important for a payments platform?**
+
+- Rate limiting is important because it protects backend capacity, reduces abuse risk, and helps preserve service availability during attack traffic or sudden usage spikes.
+
+**Q: Why should transaction status be queryable after a timeout?**
+
+- Because the user may not know whether the original request succeeded. A status query endpoint reduces blind retries and supports safer recovery from network ambiguity.
+
+### Scenario-Based / STAR
+
+**Scenario: Festival Campaign Traffic Surge**
+
+- **Situation:** A large campaign causes both legitimate traffic spikes and attempted abuse against public APIs.
+- **Task:** Keep the platform available and safe.
+- **Action:** I would combine load balancing, rate limiting, strong monitoring, caching where appropriate, and clear fallback behavior for non-critical endpoints while preserving secure transaction processing paths.
+- **Result:** The platform remains more stable during the surge and is better protected against overload and abuse.
+
+### Critical Keywords
+
+- `API gateway`
+- `rate limiting`
+- `throttling`
+- `availability`
+- `abuse prevention`
+- `fallback behavior`
+
+## 9. Final Revision Checklist
 
 - Can I explain the `TLS handshake` clearly without going too deep into cryptography math?
 - Can I justify `TCP` for payment systems and `UDP` for real-time low-overhead traffic?

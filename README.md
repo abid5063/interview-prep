@@ -25,6 +25,25 @@ The notes are optimized for a `2-hour AI-evaluated virtual viva` where answers m
 5. `06-analytical-reasoning.md`
 6. `05-linux-operations.md`
 
+## Bangladesh Interview Lens
+
+When answering in this interview, try to anchor technical concepts to realities that are highly relevant in Bangladesh and especially relevant to a large mobile financial service:
+
+- `High transaction bursts` during Eid, salary disbursement windows, and large campaign periods.
+- `Agent-assisted journeys` such as cash-in and cash-out through distributed agent networks.
+- `Variable network quality`, especially across semi-urban and rural regions.
+- `Low-end Android devices`, shared devices, battery constraints, and app performance sensitivity.
+- `Bilingual user behavior`, including Bangla, English, and mixed-language text in support or complaint data.
+- `Trust and safety pressure` because even small errors in financial services directly affect user confidence.
+- `KYC and identity verification` concerns involving onboarding quality, document quality, and fraud prevention.
+
+## Bangladesh-Specific Speaking Tips
+
+- Use examples like `cash-out fraud`, `merchant payment spikes`, `agent liquidity`, `NID or eKYC verification`, and `festival-season traffic`.
+- Show that you understand both `research depth` and `production constraints`.
+- Mention `customer trust`, `regulatory sensitivity`, `financial inclusion`, and `scale under uneven infrastructure`.
+- If asked a scenario, combine technical quality with business reality such as `latency`, `false declines`, `fraud loss`, and `rural usability`.
+
 ## Answer Framework For The Viva
 
 Use this verbal structure for most technical questions:

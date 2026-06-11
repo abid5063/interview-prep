@@ -444,7 +444,113 @@ This file is designed for a verbal interview for an `AI and ML based Advanced Re
 - `If long-range contextual relationships dominate, Transformer is stronger.`
 - `In production, I would validate the choice with offline metrics and deployment constraints.`
 
-## 7. Final Revision Checklist
+## 7. Bangladesh-Specific AI/ML Angles
+
+### Core Theoretical Concepts
+
+**Why Bangladesh Context Matters**
+
+- In Bangladesh, a large mobile financial service must support users across cities, towns, and rural areas with very different device quality, connectivity quality, and digital literacy.
+- That means AI systems should not only optimize accuracy, but also `robustness`, `fairness`, `latency`, and `operational explainability`.
+
+**Relevant Local AI/ML Problem Types**
+
+- `Fraud detection` for suspicious cash-out, account takeover, promotional abuse, mule accounts, and abnormal agent behavior.
+- `Customer support NLP` for Bangla, English, and mixed-language complaint classification.
+- `Document and face verification` under poor lighting, blur, low-resolution cameras, and inconsistent capture angles.
+- `Demand forecasting` for merchant payments, salary disbursement, and festival-driven usage spikes.
+- `Agent risk scoring` based on unusual transaction concentration, repeated identity patterns, or location inconsistency.
+
+**Bangla And Mixed-Language NLP**
+
+- Many real user interactions in Bangladesh can contain Bangla script, English words, Romanized Bangla, abbreviations, and spelling variation.
+- This makes text normalization, tokenization, and dataset quality especially important.
+- A strong viva answer can mention that model quality depends heavily on `language preprocessing`, `domain vocabulary`, and `real local data`.
+
+### Direct Viva Questions & Answers
+
+**Q: What AI problem is especially relevant for a Bangladeshi mobile financial service?**
+
+- Fraud detection is highly relevant, but so are customer support NLP, eKYC document verification, and forecasting transaction spikes during salary periods or major festivals. A strong production system must combine model quality with operational safety and low-latency decision making.
+
+**Q: Why is NLP harder in a Bangladeshi customer support setting?**
+
+- It is harder because user text may appear in Bangla, English, or mixed forms with spelling variation and informal wording. So preprocessing, labeling quality, and domain-specific vocabulary become critical for model performance.
+
+**Q: What makes computer vision harder in local onboarding flows?**
+
+- Local onboarding can involve low-end cameras, blur, poor lighting, compression artifacts, and inconsistent document capture. That means the model must be robust to noisy inputs and should be evaluated on realistic field data, not only clean samples.
+
+### Scenario-Based / STAR
+
+**Scenario: Bangla And Banglish Complaint Classification**
+
+- **Situation:** A support system receives complaints in Bangla script, English, and Romanized Bangla, and the current classifier performs poorly on mixed-language inputs.
+- **Task:** Improve intent classification so urgent fraud or failed transaction complaints are routed faster.
+- **Action:** I would first analyze the language distribution and label quality, then build a preprocessing layer for normalization, spelling variation handling, and domain terms. I would fine-tune a Transformer-based model on real support data and evaluate separately for Bangla, English, and mixed-language segments.
+- **Result:** The model becomes more useful in real customer operations, not just in clean benchmark settings, and urgent support tickets can be prioritized more accurately.
+
+### Critical Keywords
+
+- `eKYC`
+- `NLP`
+- `Bangla text normalization`
+- `Romanized Bangla`
+- `fraud detection`
+- `agent risk scoring`
+- `demand forecasting`
+- `noisy image data`
+- `robustness`
+- `production explainability`
+
+## 8. Bangladesh-Focused Follow-Up Topics
+
+### Core Theoretical Concepts
+
+**Fairness And Inclusion**
+
+- In a financial inclusion context, models should not unfairly penalize users from low-data or noisy-data environments.
+- If one customer segment has worse document quality or weaker connectivity, the system should not silently degrade their experience without monitoring.
+
+**Human-In-The-Loop Systems**
+
+- In high-risk workflows such as fraud review or onboarding rejection, human review remains important.
+- A strong practical answer is that AI should often support analysts and operations teams rather than operate as a fully opaque system.
+
+**Delayed Labels**
+
+- In real fraud pipelines, the true label may arrive late because investigation takes time.
+- This affects evaluation, retraining cadence, and how quickly the team can measure model quality.
+
+### Direct Viva Questions & Answers
+
+**Q: Why is human-in-the-loop important in financial AI?**
+
+- It is important because many high-risk decisions require oversight, auditability, and controlled escalation. In practice, AI often prioritizes, scores, or routes cases, while human teams review difficult or high-impact decisions.
+
+**Q: What is a common practical challenge in fraud model evaluation?**
+
+- A common challenge is delayed labels. Fraud confirmation may come later through investigation, so offline evaluation and retraining must account for label latency and incomplete outcomes.
+
+### Scenario-Based / STAR
+
+**Scenario: False Rejection In Low-Quality Onboarding Images**
+
+- **Situation:** Users from low-end devices face higher onboarding rejection rates because image quality is poor.
+- **Task:** Improve fairness and reduce unnecessary rejection without lowering security too much.
+- **Action:** I would segment error rates by device and image quality, improve augmentation and quality assessment, and route borderline cases to assisted review rather than auto-rejecting them.
+- **Result:** The onboarding flow becomes more inclusive while maintaining fraud control and user trust.
+
+### Critical Keywords
+
+- `financial inclusion`
+- `human-in-the-loop`
+- `label delay`
+- `assisted review`
+- `fairness monitoring`
+- `segment-wise evaluation`
+
+## 9. Final Revision Checklist
 
 - Can I explain `supervised`, `unsupervised`, and `reinforcement learning` in under 30 seconds each?
 - Can I clearly state why `accuracy` is not enough for fraud detection?

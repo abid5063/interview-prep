@@ -405,7 +405,104 @@ This file focuses on the OS concepts most likely to appear in a verbal engineeri
 - `The cleanest practical prevention is often resource ordering.`
 - `I would also reduce lock scope and test under concurrency.`
 
-## 8. Final Revision Checklist
+## 8. Bangladesh-Specific OS Angles
+
+### Core Theoretical Concepts
+
+**Why OS Topics Matter More In Local Financial Systems**
+
+- In Bangladesh, a large mobile financial service must often operate under bursty demand, cost sensitivity, and strict correctness requirements.
+- OS concepts directly affect `service stability`, `resource efficiency`, and `recovery behavior` during traffic spikes or incidents.
+
+**Relevant Real-World Pressures**
+
+- `Salary disbursement windows` and `festival peaks` can create sudden concurrency pressure.
+- `Model-serving nodes` or analytics services may compete for CPU and memory with transactional services if isolation is weak.
+- `Background jobs` such as reconciliation, reporting, or alerts must not starve critical online transaction paths.
+
+**Practical Framing For Interviews**
+
+- A strong answer should connect OS theory to `latency`, `resource isolation`, `correctness`, and `graceful degradation`.
+
+### Direct Viva Questions & Answers
+
+**Q: Why does process isolation matter in a financial platform?**
+
+- Process isolation matters because a failure or memory corruption in one component should not easily compromise another critical component. In high-trust financial systems, isolation supports reliability and operational safety.
+
+**Q: Why is thread synchronization especially important in payment systems?**
+
+- It is especially important because shared-state mistakes can directly affect balances, transaction status, or audit correctness. A concurrency bug in finance is not only technical; it can become a business and trust problem.
+
+**Q: Why should batch jobs be separated from critical online services?**
+
+- They should be separated because heavy background workloads can consume CPU, memory, or I/O and increase latency for user-facing transactions if resource isolation is poor.
+
+### Scenario-Based / STAR
+
+**Scenario: Reconciliation Job Affects Online Latency**
+
+- **Situation:** A nightly reconciliation or reporting workload begins consuming excessive CPU and memory on shared infrastructure, and user-facing transaction APIs start slowing down.
+- **Task:** Protect online transaction performance without losing operational workloads.
+- **Action:** I would separate critical and non-critical workloads through process or service isolation, set resource limits where applicable, move heavy jobs away from peak windows, and monitor contention at CPU, memory, and I/O levels.
+- **Result:** User-facing latency remains stable while batch processing continues in a controlled and predictable way.
+
+### Critical Keywords
+
+- `resource isolation`
+- `CPU contention`
+- `memory pressure`
+- `I/O contention`
+- `graceful degradation`
+- `critical path protection`
+
+## 9. Production Reliability Add-Ons
+
+### Core Theoretical Concepts
+
+**Crash Recovery Thinking**
+
+- In payment-adjacent systems, process crashes must be handled so that state can be recovered safely and duplicate side effects are minimized.
+- OS reliability discussions often become stronger when you mention `durability`, `retries`, and `safe restart behavior`.
+
+**Lock Contention**
+
+- Even if deadlock is avoided, too much locking can reduce throughput and increase latency.
+- So the goal is not just correctness, but `correctness with acceptable performance`.
+
+**Scheduling Analogy For Service Prioritization**
+
+- OS scheduling concepts help explain why systems may prioritize urgent or short tasks differently, but a production design must also protect fairness and prevent starvation.
+
+### Direct Viva Questions & Answers
+
+**Q: Is avoiding deadlock enough for good concurrency design?**
+
+- No. Avoiding deadlock is necessary, but I also need to minimize lock contention, reduce waiting time, and keep throughput healthy under load.
+
+**Q: How would you connect virtual memory to real production incidents?**
+
+- I would connect it to latency spikes, page faults, swap usage, and thrashing. If a service exceeds healthy memory limits, its response time can become unstable very quickly.
+
+### Scenario-Based / STAR
+
+**Scenario: Memory Pressure During Peak Campaign**
+
+- **Situation:** During a major campaign, service instances begin showing high latency and occasional restarts.
+- **Task:** Determine whether OS-level resource pressure is involved.
+- **Action:** I would inspect memory consumption, page fault behavior, and process footprint, then reduce memory pressure through scaling, memory optimization, or better workload isolation.
+- **Result:** The service regains stable performance and becomes less vulnerable to peak-time degradation.
+
+### Critical Keywords
+
+- `lock contention`
+- `durability`
+- `safe restart`
+- `page fault`
+- `swap usage`
+- `throughput under load`
+
+## 10. Final Revision Checklist
 
 - Can I explain `process vs thread` including memory sharing?
 - Can I define `race condition`, `critical section`, `mutex`, and `semaphore` clearly?

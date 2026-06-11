@@ -330,7 +330,105 @@ This file prepares you for verbal Linux and production-operations questions. The
 - `Then I narrow the issue with filtering and context.`
 - `I avoid destructive actions until I have evidence.`
 
-## 7. Final Revision Checklist
+## 6. Bangladesh-Specific Operations Angles
+
+### Core Theoretical Concepts
+
+**Why Linux Basics Matter In A Local MFS Context**
+
+- In Bangladesh, a large mobile financial service must often operate under strong uptime expectations, cost discipline, and burst-heavy real usage patterns.
+- Linux knowledge helps engineers diagnose whether an issue comes from logs, process growth, disk pressure, or memory pressure before the user impact spreads further.
+
+**Common Production Situations To Mention**
+
+- `Festival or salary-day traffic` causing sudden log growth and CPU spikes.
+- `Background jobs` such as reconciliation or reporting increasing host load.
+- `Disk pressure` breaking log writes or alert pipelines.
+- `Memory pressure` causing instability in model-serving or API nodes.
+
+**Good Interview Framing**
+
+- Rather than only naming commands, explain the command in an incident-response flow: `observe`, `filter`, `validate`, `act carefully`.
+
+### Direct Viva Questions & Answers
+
+**Q: Why are Linux commands important for an engineer in a company like bKash?**
+
+- They are important because they let me inspect logs, processes, memory, and disk quickly during incidents. That speeds up diagnosis and helps protect transaction reliability in production.
+
+**Q: What is a practical difference between knowing commands and using them well?**
+
+- Knowing commands means memorizing syntax, but using them well means applying them in the right order, filtering noise, and avoiding risky actions before understanding the issue.
+
+**Q: Why is log filtering especially important in high-volume systems?**
+
+- It is important because large systems generate huge amounts of log data, so targeted filtering by request ID, error type, or time window is necessary to find the real signal quickly.
+
+### Scenario-Based / STAR
+
+**Scenario: Agent Transaction Complaints Increase**
+
+- **Situation:** Support reports increased complaints from agent-assisted transactions, but the root cause is unclear.
+- **Task:** Perform quick server-side triage.
+- **Action:** I would inspect recent service logs with `tail -f`, filter by error markers or correlation IDs with `grep`, review process and resource usage with `top` and `ps`, and check whether disk or memory pressure is contributing using `df` and `free`.
+- **Result:** The team can quickly determine whether the issue is application-related, resource-related, or upstream dependency-related.
+
+### Critical Keywords
+
+- `incident triage`
+- `correlation ID`
+- `time window filtering`
+- `resource pressure`
+- `production observability`
+- `safe operational response`
+
+## 7. Bangladesh-Focused Operational Discipline
+
+### Core Theoretical Concepts
+
+**Host-Level Hygiene**
+
+- In financial environments, engineers should think carefully before changing permissions, killing processes, or deleting files.
+- Operational discipline is part of system safety.
+
+**Runbook Thinking**
+
+- Strong teams use repeatable response patterns for common incidents.
+- Even when answering verbally, it is impressive to speak in runbook form: `check logs`, `check health`, `check dependencies`, `apply minimal safe action`.
+
+**Evidence Before Action**
+
+- A high-quality answer should show that you do not jump directly to restarting services or killing processes without evidence.
+
+### Direct Viva Questions & Answers
+
+**Q: What is a safe mindset when using Linux in production?**
+
+- The safe mindset is to inspect first, narrow the issue with evidence, avoid destructive actions unless necessary, and keep changes controlled and reversible where possible.
+
+**Q: Why should engineers avoid aggressive process killing during incidents?**
+
+- Because abrupt termination can hide evidence, interrupt in-flight work, and worsen the blast radius if the root cause is not yet understood.
+
+### Scenario-Based / STAR
+
+**Scenario: Log Partition Near Full**
+
+- **Situation:** A host starts failing to write logs reliably because disk utilization is almost full.
+- **Task:** Stabilize the host without making the incident worse.
+- **Action:** I would confirm disk pressure with `df`, identify large or fast-growing files, preserve necessary evidence, coordinate safe cleanup or rotation actions, and verify that critical services recover properly.
+- **Result:** The host regains healthy disk headroom and observability resumes without reckless deletion.
+
+### Critical Keywords
+
+- `runbook`
+- `blast radius`
+- `safe cleanup`
+- `log rotation`
+- `reversible action`
+- `host hygiene`
+
+## 8. Final Revision Checklist
 
 - Can I explain what `tail -f`, `grep`, and `find` are used for?
 - Can I describe `chmod` and `chown` without hesitation?

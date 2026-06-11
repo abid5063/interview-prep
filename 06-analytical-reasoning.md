@@ -380,7 +380,108 @@ This file prepares you for non-coding verbal questions where the platform evalua
 - `I would validate them in this order...`
 - `Based on evidence, the most likely cause is...`
 
-## 9. Final Revision Checklist
+## 9. Bangladesh-Specific Analytical Angles
+
+### Core Theoretical Concepts
+
+**Why Bangladesh Context Changes Estimation Style**
+
+- For a Bangladeshi financial-tech interview, a strong estimate should reflect population scale, mobile usage patterns, agent-assisted behavior, and event-driven transaction concentration.
+- It is better to use realistic local assumptions than generic global tech-company assumptions.
+
+**Good Local Assumption Categories**
+
+- `Registered users` versus `daily active users`
+- `Urban versus rural usage differences`
+- `Agent-assisted` versus fully self-serve activity
+- `Festival spikes`, `salary disbursement days`, and `bill payment cycles`
+- `Low-end device` and `intermittent network` effects on retries and support load
+
+**How To Sound Strong**
+
+- Say that the estimate is `rough but operationally useful`.
+- Mention that for capacity questions, you care about `peak load`, not only average load.
+- Mention that for financial systems, `wrong duplicate behavior` can matter as much as raw throughput.
+
+### Direct Viva Questions & Answers
+
+**Q: How would you make a guesstimate more relevant to Bangladesh?**
+
+- I would choose assumptions grounded in local reality, such as mobile-first usage, agent network behavior, regional variation, festival-driven spikes, and the difference between registered users and active users.
+
+**Q: Why should peak load be emphasized in payment estimates?**
+
+- Because financial systems fail at peaks, not averages. Capacity planning must reflect concentrated demand windows such as salary day, festival cash-out activity, or campaign-driven traffic.
+
+**Q: What makes an estimation answer sound mature in a financial interview?**
+
+- A mature answer is explicit about assumptions, distinguishes average from peak, includes risk or safety considerations, and ends with a practical range rather than false precision.
+
+### Scenario-Based / STAR
+
+**Scenario: Estimating Support Load After A Network Issue**
+
+- **Situation:** A temporary mobile network disruption causes transaction uncertainty for many users.
+- **Task:** Estimate the likely effect on customer support volume.
+- **Action:** I would start from the affected user base, estimate the fraction attempting transactions during the disruption, estimate the fraction that sees ambiguous status, and then estimate what percentage escalates to support through app, call center, or agent channels.
+- **Result:** The estimate becomes useful for staffing, incident response, and communication planning.
+
+### Critical Keywords
+
+- `registered vs active users`
+- `peak load`
+- `festival spike`
+- `agent network`
+- `support escalation`
+- `operationally useful estimate`
+
+## 10. Bangladesh-Relevant Question Types To Expect
+
+### Core Theoretical Concepts
+
+**Likely Interview Themes**
+
+- `Estimate daily transaction count` or `peak transactions per second` for a major MFS.
+- `Estimate fraud review workload` if a model flags a small percentage of traffic.
+- `Estimate support ticket volume` after a failed campaign, outage, or login issue.
+- `Estimate infrastructure headroom` needed before Eid, a large merchant campaign, or salary disbursement.
+
+**Strong Reasoning Pattern For Local Questions**
+
+- Start broad.
+- Narrow using realistic assumptions.
+- Highlight uncertainty.
+- Convert the result into an engineering implication such as scaling, staffing, or monitoring.
+
+### Direct Viva Questions & Answers
+
+**Q: How would you estimate fraud review capacity?**
+
+- I would start from total transaction volume, estimate what fraction is flagged by the model, then estimate analyst handling capacity per hour, and compare that with peak arrival rate to see whether the queue is sustainable.
+
+**Q: How would you estimate the effect of a festival campaign on infrastructure?**
+
+- I would take a baseline transaction rate, apply a campaign uplift assumption, convert it into peak-minute or peak-second load, and then add safety headroom for retries, monitoring overhead, and unexpected concentration.
+
+### Scenario-Based / STAR
+
+**Scenario: Analyst Queue Overload**
+
+- **Situation:** A new fraud model increases suspicious-case flags and the operations team fears analyst overload.
+- **Task:** Estimate whether current review capacity is sufficient.
+- **Action:** I would estimate daily flagged cases, identify the peak-hour concentration, compare that with per-analyst review throughput, and recommend threshold tuning or tiered review queues if the load exceeds capacity.
+- **Result:** The estimate directly informs whether the system should retrain, reprioritize, or add temporary operational support.
+
+### Critical Keywords
+
+- `review throughput`
+- `queue sustainability`
+- `capacity headroom`
+- `peak-hour concentration`
+- `tiered review`
+- `staffing implication`
+
+## 11. Final Revision Checklist
 
 - Can I solve estimation questions without long silence?
 - Can I speak assumptions aloud confidently?
